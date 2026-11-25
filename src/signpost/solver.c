@@ -6,7 +6,7 @@
 #include "tileutil.h"
 #include <string.h>
 
-MAKE_CIRCBUF(Tile, tile)
+MAKE_CIRCBUF(Tile*, tile)
 
 bool _push_first_tile(
   Board* board,

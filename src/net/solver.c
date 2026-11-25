@@ -4,7 +4,7 @@
 #include "logger.h"
 #include "tileutil.h"
 
-MAKE_CIRCBUF(Tile, tile)
+MAKE_CIRCBUF(Tile*, tile)
 
 uint8_t _add_tile_border(BoardParams* params, uint16_t idx)
 {
