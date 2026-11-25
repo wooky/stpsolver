@@ -1,0 +1,11 @@
+add_executable(${PROJECT_NAME}-signpost
+  "${CMAKE_CURRENT_SOURCE_DIR}/argparser.c"
+  "${CMAKE_CURRENT_SOURCE_DIR}/board.c"
+  "${CMAKE_CURRENT_SOURCE_DIR}/main.c"
+  "${CMAKE_CURRENT_SOURCE_DIR}/solver.c"
+  "${CMAKE_CURRENT_SOURCE_DIR}/tile.c"
+  "${CMAKE_CURRENT_SOURCE_DIR}/tileutil.c"
+)
+target_link_libraries(${PROJECT_NAME}-signpost
+  ${PROJECT_NAME}-common
+)

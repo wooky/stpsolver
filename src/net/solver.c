@@ -34,7 +34,7 @@ uint8_t _add_tile_border(BoardParams* params, uint16_t idx)
 bool solver_solve_board(Board *board)
 {
   // Allocate enough space to fit every tile and their neighbors
-  Circbuf_tile *circbuf = tile_circbuf_new(board->params.width * board->params.height * 5);
+  __attribute__((cleanup(tile_circbuf_cleanup))) Circbuf_tile *circbuf = tile_circbuf_new(board->params.width * board->params.height * 5);
   if (!circbuf)
   {
     LOG_ERROR("Circular buffer allocation failure");
@@ -55,7 +55,7 @@ bool solver_solve_board(Board *board)
     tile->is_frozen = false;
     tile->is_source = idx == source_tile_idx;
     tile->is_leaf = !tile->is_source && tile_is_leaf(tile);
-    tile_circbuf_push(circbuf, tile);
+    (void) tile_circbuf_push(circbuf, tile); // TODO
   }
 
   // Process all tiles
@@ -68,7 +68,5 @@ bool solver_solve_board(Board *board)
     }
   }
 
-// cleanup:
-  tile_circbuf_free(circbuf);
   return true;
 }

@@ -1,3 +1,5 @@
+#include "logger.h"
+
 #define COMBINE(a, b) a##b
 #define CB(name) COMBINE(Circbuf_, name)
 
@@ -11,21 +13,26 @@
   }; \
   typedef struct CB(name) CB(name); \
   \
-  CB(name)* COMBINE(name, _circbuf_new)(uint32_t element_count) \
+  [[nodiscard]] CB(name)* COMBINE(name, _circbuf_new)(uint32_t element_count) \
   { \
     CB(name) *circbuf = malloc(sizeof(CB(name)) + element_count * sizeof(T*)); \
+    if (!circbuf) \
+    { \
+      LOG_ERROR("Circbuf allocation failure"); \
+      return NULL; \
+    } \
     circbuf->size = element_count; \
     circbuf->push_idx = 0; \
     circbuf->pop_idx = 0; \
     return circbuf; \
   } \
   \
-  void COMBINE(name, _circbuf_free)(CB(name)* circbuf) \
+  void COMBINE(name, _circbuf_cleanup)(CB(name)** circbuf) \
   { \
-    free(circbuf); \
+    free(*circbuf); \
   } \
   \
-  bool COMBINE(name, _circbuf_push)(CB(name)* circbuf, T* element) \
+  [[nodiscard]] bool COMBINE(name, _circbuf_push)(CB(name)* circbuf, T* element) \
   { \
     uint32_t next_push_idx = (circbuf->push_idx + 1) % circbuf->size; \
     if (next_push_idx == circbuf->pop_idx) \
@@ -37,7 +44,7 @@
     return true; \
   } \
   \
-  T* COMBINE(name, _circbuf_pop)(CB(name)* circbuf) \
+  [[nodiscard]] T* COMBINE(name, _circbuf_pop)(CB(name)* circbuf) \
   { \
     if (circbuf->pop_idx == circbuf->push_idx) \
     { \
