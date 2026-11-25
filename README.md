@@ -1,2 +1,2 @@
-# netsolver
-A C program created to solve (Simon Tatham's Net puzzle game)[https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/net.html]. Written by hand, no cheating.
+# stpsolver
+A C program created to solve various [Simon Tatham's puzzle games](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/). Written by hand, no AI tools, no cheating.

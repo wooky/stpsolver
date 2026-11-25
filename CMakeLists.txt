@@ -1,13 +1,10 @@
 cmake_minimum_required(VERSION 3.18)
-project(netsolver LANGUAGES C)
+project(stpsolver LANGUAGES C)
 
-add_executable(${PROJECT_NAME}
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/argparser.c"
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/circbuf.c"
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/main.c"
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/solver.c"
-)
 # TODO support other compilers
-target_compile_options(${PROJECT_NAME} PRIVATE
+add_compile_options(
   -Wall -Wextra -Wpedantic -Werror
 )
+
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/src/common")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/src/net")
