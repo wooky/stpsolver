@@ -4,6 +4,8 @@
 #include "logger.h"
 #include "tileutil.h"
 
+MAKE_CIRCBUF(Tile, tile)
+
 uint8_t _add_tile_border(BoardParams* params, uint16_t idx)
 {
   if (params->is_wraparound)
@@ -32,7 +34,7 @@ uint8_t _add_tile_border(BoardParams* params, uint16_t idx)
 bool solver_solve_board(Board *board)
 {
   // Allocate enough space to fit every tile and their neighbors
-  Circbuf *circbuf = circbuf_new(board->params.width * board->params.height * 5);
+  Circbuf_tile *circbuf = tile_circbuf_new(board->params.width * board->params.height * 5);
   if (!circbuf)
   {
     LOG_ERROR("Circular buffer allocation failure");
@@ -53,11 +55,11 @@ bool solver_solve_board(Board *board)
     tile->is_frozen = false;
     tile->is_source = idx == source_tile_idx;
     tile->is_leaf = !tile->is_source && tile_is_leaf(tile);
-    circbuf_push(circbuf, tile);
+    tile_circbuf_push(circbuf, tile);
   }
 
   // Process all tiles
-  for (Tile *tile = circbuf_pop(circbuf); tile; tile = circbuf_pop(circbuf))
+  for (Tile *tile = tile_circbuf_pop(circbuf); tile; tile = tile_circbuf_pop(circbuf))
   {
     // Skip frozen tiles, they don't need to be processed
     if (tile->is_frozen)
@@ -66,7 +68,7 @@ bool solver_solve_board(Board *board)
     }
   }
 
-cleanup:
-  circbuf_free(circbuf);
+// cleanup:
+  tile_circbuf_free(circbuf);
   return true;
 }
