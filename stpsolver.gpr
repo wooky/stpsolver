@@ -1,0 +1,5 @@
+aggregate project Stpsolver is
+
+   for Project_Files use ("src/mosaic/mosaic.gpr");
+
+end Stpsolver;
